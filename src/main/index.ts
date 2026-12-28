@@ -1,5 +1,8 @@
 import { join } from 'node:path'
-import { app, BrowserWindow, nativeTheme } from 'electron'
+import { app, BrowserWindow, nativeTheme, session } from 'electron'
+
+// Matches --surface in styles.css, so the window doesn't flash while the page paints or resizes.
+const backgroundColor = () => (nativeTheme.shouldUseDarkColors ? '#1c1d1b' : '#ffffff')
 
 function createWindow(): void {
   const window = new BrowserWindow({
@@ -10,8 +13,7 @@ function createWindow(): void {
     minHeight: 480,
     show: false,
     titleBarStyle: 'hiddenInset',
-    // Matches --surface in styles.css, so the window doesn't flash before the page paints.
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#1c1d1b' : '#ffffff',
+    backgroundColor: backgroundColor(),
     webPreferences: {
       contextIsolation: true,
       sandbox: true,
@@ -35,8 +37,19 @@ function createWindow(): void {
   }
 }
 
+// Electron grants every permission unless told otherwise. Allow them here one by one as features need them.
+function denyPermissions(): void {
+  session.defaultSession.setPermissionCheckHandler(() => false)
+  session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false))
+}
+
 void app.whenReady().then(() => {
+  denyPermissions()
   createWindow()
+
+  nativeTheme.on('updated', () => {
+    for (const window of BrowserWindow.getAllWindows()) window.setBackgroundColor(backgroundColor())
+  })
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

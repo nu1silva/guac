@@ -16,7 +16,7 @@ export function Sidebar({ id, width }: SidebarProps) {
     <aside id={id} className="sidebar" style={{ width }}>
       <div className="drag-strip" />
       <h1 className="app-name">Guac</h1>
-      <nav aria-label="Main">
+      <nav className="nav" aria-label="Main">
         <ul className="nav-list">
           {NAV_ITEMS.map((item) => (
             <li key={item}>

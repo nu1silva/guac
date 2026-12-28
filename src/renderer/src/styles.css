@@ -67,7 +67,7 @@ body {
   display: flex;
   flex: none;
   flex-direction: column;
-  overflow: hidden auto;
+  overflow: hidden;
   background: var(--sidebar);
 }
 
@@ -76,6 +76,13 @@ body {
   padding: 0 calc(var(--space-2) + var(--space-3)) var(--space-3);
   font-size: 15px;
   font-weight: 600;
+}
+
+/* Only the list scrolls, so items never slide under the window buttons. */
+.nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .nav-list {

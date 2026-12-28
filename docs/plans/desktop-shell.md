@@ -20,6 +20,12 @@ An Electron window with a resizable sidebar on the left and an empty right side.
 7. **Styling**: plain CSS with variables for colors and spacing, in a light and a dark set. No UI library.
 8. **README**: how to install and run.
 
+## Added after the first build
+- Page permissions (camera, microphone, location and the rest) are refused until a feature needs one.
+- Separate type settings for the main process and the interface.
+- Only the nav list scrolls, and the window background follows theme changes.
+- Playwright tests that drive the built app, run by GitHub Actions on macOS for each pull request.
+
 ## Done when
 - `pnpm dev` opens the window, and `pnpm build` and `pnpm typecheck` pass.
 - Dragging stops at both limits, and the layout holds at the minimum window size.
@@ -27,7 +33,7 @@ An Electron window with a resizable sidebar on the left and an empty right side.
 - I have launched the app and checked these with screenshots.
 
 ## Not in v1
-- Assistant features, data storage, accounts, packaging, auto-update, automated tests.
+- Assistant features, data storage, accounts, packaging, auto-update.
 
 ## Open, but not blocking v1
 - Whether the assistant uses a local model, a cloud API, or both. Decide after the shell.

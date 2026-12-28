@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "The local personal Assistant",
   "private": true,
+  "packageManager": "pnpm@12.18.0",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./out/main/index.js",
@@ -14,9 +15,11 @@
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "preview": "electron-vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/renderer && tsc --noEmit -p tests",
+    "test": "electron-vite build && playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
