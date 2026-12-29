@@ -75,10 +75,19 @@ body {
 }
 
 .app-name {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
   margin: 0;
   padding: 0 calc(var(--space-2) + var(--space-3)) var(--space-3);
   font-size: 15px;
   font-weight: 600;
+}
+
+.app-logo {
+  flex: none;
+  width: 24px;
+  height: 24px;
 }
 
 /* Only the list scrolls, so items never slide under the window buttons. */

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { expect } from '@playwright/test'
 import { dragHandleTo, handle, sidebar, test } from './app'
 
@@ -13,6 +14,20 @@ test('opens with the sidebar on the left and the chat on the right', async ({ ap
     return { size: first!.getSize(), minimum: first!.getMinimumSize() }
   })
   expect(window).toEqual({ size: [1200, 800], minimum: [720, 480] })
+})
+
+test('macOS shows the app as Guac, not Electron', async ({ app, page }) => {
+  test.skip(process.platform !== 'darwin', 'macOS behavior')
+  await expect(page).toHaveTitle('Guac')
+  const info = execFileSync('lsappinfo', ['info', '-only', 'LSDisplayName', String(app.process().pid)], { encoding: 'utf8' })
+  expect(info).toMatch(/^"Guac"/)
+  expect(await app.evaluate(({ app }) => app.name)).toBe('Guac')
+})
+
+test('the logo loads in the sidebar', async ({ page }) => {
+  // A blocked or missing image still takes up its space, so check that it was decoded.
+  const logo = sidebar(page).locator('img')
+  await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth)).toBeGreaterThan(0)
 })
 
 test('clicking a nav item selects only that item', async ({ page }) => {

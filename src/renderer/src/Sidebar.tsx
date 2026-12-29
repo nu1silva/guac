@@ -1,3 +1,6 @@
+// Inlined, as Vite does with small files, the image would be blocked by the content security policy.
+import logo from './logo.svg?no-inline'
+
 const NAV_ITEMS = ['Chats', 'Tasks', 'Settings'] as const
 
 export type NavItem = (typeof NAV_ITEMS)[number]
@@ -13,7 +16,10 @@ export function Sidebar({ id, width, selected, onSelect }: SidebarProps) {
   return (
     <aside id={id} className="sidebar" style={{ width }}>
       <div className="drag-strip" />
-      <h1 className="app-name">Guac</h1>
+      <h1 className="app-name">
+        <img className="app-logo" src={logo} alt="" draggable={false} />
+        Guac
+      </h1>
       <nav className="nav" aria-label="Main">
         <ul className="nav-list">
           {NAV_ITEMS.map((item) => (
