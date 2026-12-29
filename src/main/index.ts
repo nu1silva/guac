@@ -1,5 +1,6 @@
 import { join } from 'node:path'
 import { app, BrowserWindow, nativeTheme, session } from 'electron'
+import icon from '../../resources/icon.png?asset'
 
 // Matches --surface in styles.css, so the window doesn't flash while the page paints or resizes.
 const backgroundColor = () => (nativeTheme.shouldUseDarkColors ? '#1c1d1b' : '#ffffff')
@@ -45,6 +46,8 @@ function denyPermissions(): void {
 
 void app.whenReady().then(() => {
   denyPermissions()
+  // Run from the terminal, the Dock would show Electron's own icon. A packaged app brings its own.
+  if (!app.isPackaged) app.dock?.setIcon(icon)
   createWindow()
 
   nativeTheme.on('updated', () => {

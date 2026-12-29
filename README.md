@@ -1,7 +1,7 @@
 # guac
 The local personal Assistant
 
-A desktop app built with Electron, React and TypeScript. This first version is only the shell: a resizable sidebar on the left and an empty area on the right. It has only been run on macOS.
+A desktop app built with Electron, React and TypeScript. So far it has a resizable sidebar on the left and a chat on the right. No model is connected yet: every message gets the same canned reply, and the conversation is gone once the window closes. It has only been run on macOS.
 
 ## Run it
 
@@ -12,7 +12,7 @@ pnpm install
 pnpm dev
 ```
 
-The first `pnpm install` also downloads Electron, so it takes longer.
+The first `pnpm install` also downloads Electron, so it takes longer. Each install names that copy of Electron "Guac", which is the name macOS shows in the Dock.
 
 ## Other commands
 
@@ -26,6 +26,8 @@ GitHub Actions runs the typecheck and the tests on every pull request.
 ## Layout
 
 - `src/main`: the Electron main process, which creates the window.
-- `src/renderer`: the React interface shown in the window.
+- `src/renderer`: the React interface shown in the window. The chat is in `src/renderer/src/chat`, where `reply.ts` is the place to connect a model.
+- `src/renderer/src/logo.svg`: the logo, shown in the sidebar.
+- `resources/icon.png`: the Dock icon, which is the same logo with the margin and shadow macOS icons have.
 - `tests`: Playwright tests that drive the built app.
-- `docs/plans`: plans, starting with the [desktop shell](docs/plans/desktop-shell.md).
+- `docs/plans`: plans for the [desktop shell](docs/plans/desktop-shell.md) and the [chat interface](docs/plans/chat-interface.md).

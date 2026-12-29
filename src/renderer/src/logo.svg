@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 708">
+  <defs>
+    <linearGradient id="green" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="708" y2="708">
+      <stop offset="0" stop-color="#275f45" />
+      <stop offset="0.14" stop-color="#245a40" />
+      <stop offset="0.42" stop-color="#1a4a33" />
+      <stop offset="0.65" stop-color="#123b28" />
+      <stop offset="1" stop-color="#113624" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.17" />
+      <stop offset="0.6" stop-color="#fff" stop-opacity="0" />
+      <stop offset="0.8" stop-color="#000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000" stop-opacity="0.28" />
+    </linearGradient>
+    <clipPath id="tile"><rect width="708" height="708" rx="160" /></clipPath>
+    <filter id="soften"><feGaussianBlur stdDeviation="9" /></filter>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="708" height="708" fill="url(#green)" />
+    <rect width="708" height="708" rx="160" fill="none" stroke="url(#rim)" stroke-width="26" filter="url(#soften)" />
+  </g>
+  <path
+    fill="none"
+    stroke="#f4f3ee"
+    stroke-width="37.1"
+    d="M354 108.6C382.6 108.6 430.9 118.9 453.8 181.5C466.6 216.4 468.2 234.5 495 283C517.2 323.4 539.3 361.2 539.3 413.6A185.3 185.3 0 0 1 168.7 413.6C168.7 361.2 190.8 323.4 213 283C239.8 234.5 241.4 216.4 254.2 181.5C277.1 118.9 325.4 108.6 354 108.6Z"
+  />
+  <path
+    fill="#f4f3ee"
+    d="M440.2 329.9A116.35 118.95 0 1 0 469 391.2H355.1V428.3H431.8A79.75 81.9 0 1 1 414.1 355.9Z"
+  />
+</svg>

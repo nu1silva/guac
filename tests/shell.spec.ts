@@ -1,53 +1,33 @@
-import { join } from 'node:path'
-import { _electron, expect, test as base } from '@playwright/test'
-import type { ElectronApplication, Page } from '@playwright/test'
+import { execFileSync } from 'node:child_process'
+import { expect } from '@playwright/test'
+import { dragHandleTo, handle, sidebar, test } from './app'
 
-const ROOT = join(import.meta.dirname, '..')
-
-// Each test gets its own copy of the built app with a throwaway profile.
-const test = base.extend<{ app: ElectronApplication; page: Page }>({
-  app: async ({}, use, testInfo) => {
-    const env = { ...process.env } as Record<string, string>
-    delete env['ELECTRON_RENDERER_URL']
-    const app = await _electron.launch({
-      args: [ROOT, `--user-data-dir=${testInfo.outputPath('profile')}`],
-      env,
-      // Playwright forces light mode unless told not to.
-      colorScheme: null
-    })
-    await use(app)
-    await app.close()
-  },
-  page: async ({ app }, use) => {
-    const page = await app.firstWindow()
-    await expect(page.getByRole('navigation')).toBeVisible()
-    await use(page)
-  }
-})
-
-const sidebar = (page: Page) => page.locator('#sidebar')
-const handle = (page: Page) => page.getByRole('separator', { name: 'Resize sidebar' })
-
-async function dragHandleTo(page: Page, x: number) {
-  const box = (await handle(page).boundingBox())!
-  await page.mouse.move(box.x + 0.5, 300)
-  await page.mouse.down()
-  await page.mouse.move(x + 0.5, 300, { steps: 5 })
-  await page.mouse.up()
-}
-
-test('opens with the sidebar on the left and nothing on the right', async ({ app, page }) => {
+test('opens with the sidebar on the left and the chat on the right', async ({ app, page }) => {
   await expect(page).toHaveTitle('Guac')
   await expect(page.getByRole('heading', { name: 'Guac' })).toBeVisible()
   await expect(page.getByRole('navigation').getByRole('button')).toHaveText(['Chats', 'Tasks', 'Settings'])
   await expect(sidebar(page)).toHaveCSS('width', '240px')
-  await expect(page.getByRole('main')).toHaveText('')
+  await expect(page.getByRole('main').getByRole('textbox', { name: 'Message' })).toBeFocused()
 
   const window = await app.evaluate(({ BrowserWindow }) => {
     const [first] = BrowserWindow.getAllWindows()
     return { size: first!.getSize(), minimum: first!.getMinimumSize() }
   })
   expect(window).toEqual({ size: [1200, 800], minimum: [720, 480] })
+})
+
+test('macOS shows the app as Guac, not Electron', async ({ app, page }) => {
+  test.skip(process.platform !== 'darwin', 'macOS behavior')
+  await expect(page).toHaveTitle('Guac')
+  const info = execFileSync('lsappinfo', ['info', '-only', 'LSDisplayName', String(app.process().pid)], { encoding: 'utf8' })
+  expect(info).toMatch(/^"Guac"/)
+  expect(await app.evaluate(({ app }) => app.name)).toBe('Guac')
+})
+
+test('the logo loads in the sidebar', async ({ page }) => {
+  // A blocked or missing image still takes up its space, so check that it was decoded.
+  const logo = sidebar(page).locator('img')
+  await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth)).toBeGreaterThan(0)
 })
 
 test('clicking a nav item selects only that item', async ({ page }) => {
