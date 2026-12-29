@@ -1,3 +1,5 @@
+<p align="center"><img src="src/renderer/src/logo.svg" width="128" alt="Guac logo"></p>
+
 # guac
 The local personal Assistant
 
@@ -30,4 +32,5 @@ GitHub Actions runs the typecheck and the tests on every pull request.
 - `src/renderer/src/logo.svg`: the logo, shown in the sidebar.
 - `resources/icon.png`: the Dock icon, which is the same logo with the margin and shadow macOS icons have.
 - `tests`: Playwright tests that drive the built app.
+- `docs/social-preview.png`: the image for shared links to this repo. GitHub does not read it from here, so upload it under Settings > General > Social preview.
 - `docs/plans`: plans for the [desktop shell](docs/plans/desktop-shell.md) and the [chat interface](docs/plans/chat-interface.md).
