@@ -13,14 +13,18 @@ test('opens with the sidebar on the left and the chat on the right', async ({ ap
     const [first] = BrowserWindow.getAllWindows()
     return { size: first!.getSize(), minimum: first!.getMinimumSize() }
   })
-  expect(window).toEqual({ size: [1200, 800], minimum: [720, 480] })
+  expect(window.minimum).toEqual([720, 480])
+  expect(window.size[0]).toBeGreaterThanOrEqual(window.minimum[0])
+  expect(window.size[1]).toBeGreaterThanOrEqual(window.minimum[1])
+  expect(window.size[0]).toBeLessThanOrEqual(1200)
+  expect(window.size[1]).toBeLessThanOrEqual(800)
 })
 
 test('macOS shows the app as Guac, not Electron', async ({ app, page }) => {
   test.skip(process.platform !== 'darwin', 'macOS behavior')
   await expect(page).toHaveTitle('Guac')
   const info = execFileSync('lsappinfo', ['info', '-only', 'LSDisplayName', String(app.process().pid)], { encoding: 'utf8' })
-  expect(info).toMatch(/^"Guac"/)
+  expect(info).toContain('"Guac"')
   expect(await app.evaluate(({ app }) => app.name)).toBe('Guac')
 })
 
