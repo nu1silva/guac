@@ -128,6 +128,14 @@ test('the page has no Node access and cannot run inline scripts', async ({ page 
   expect(result).toEqual({ node: false, inlineScript: false })
 })
 
+test('the preload script gives the page three functions and nothing else', async ({ page }) => {
+  expect(await page.evaluate(() => Object.keys((window as unknown as { guac: object }).guac))).toEqual([
+    'listModels',
+    'startReply',
+    'cancelReply'
+  ])
+})
+
 test('the page is refused every permission', async ({ page }) => {
   const states = await page.evaluate(() =>
     Promise.all(

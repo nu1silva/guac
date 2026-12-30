@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Chat } from './chat/Chat'
 import { useChat } from './chat/useChat'
+import { useModels } from './chat/useModels'
 import { ResizeHandle } from './ResizeHandle'
 import { Sidebar } from './Sidebar'
 import type { NavItem } from './Sidebar'
@@ -14,7 +15,8 @@ export function App() {
   const [sidebarWidth, setSidebarWidth] = useState(SIDEBAR_DEFAULT)
   const [selected, setSelected] = useState<NavItem>('Chats')
   // Held here so the conversation outlives a visit to another nav item.
-  const chat = useChat()
+  const models = useModels()
+  const chat = useChat(models.selected, models.refresh)
 
   return (
     <div className="app">
@@ -26,7 +28,7 @@ export function App() {
         max={SIDEBAR_MAX}
         onChange={setSidebarWidth}
       />
-      <main className="main">{selected === 'Chats' ? <Chat chat={chat} /> : <div className="drag-strip" />}</main>
+      <main className="main">{selected === 'Chats' ? <Chat chat={chat} models={models} /> : <div className="drag-strip" />}</main>
     </div>
   )
 }

@@ -21,6 +21,8 @@ function contentSecurityPolicy(): Plugin {
 
 export default defineConfig({
   main: {},
+  // The default is an ES module, which a sandboxed window cannot load.
+  preload: { build: { rolldownOptions: { output: { format: 'cjs' } } } },
   renderer: {
     plugins: [react(), contentSecurityPolicy()]
   }

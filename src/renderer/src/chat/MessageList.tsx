@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
+import { PROBLEMS } from './problems'
 import type { Message } from './useChat'
 
 // Scroll positions can be fractions of a pixel, so the bottom is rarely exact.
@@ -7,10 +8,11 @@ const BOTTOM_TOLERANCE = 2
 interface MessageListProps {
   messages: readonly Message[]
   isReplying: boolean
+  canRetry: boolean
   onRetry: () => void
 }
 
-export function MessageList({ messages, isReplying, onRetry }: MessageListProps) {
+export function MessageList({ messages, isReplying, canRetry, onRetry }: MessageListProps) {
   const { scrollerRef, contentRef, handleScroll } = useFollowBottom(messages.at(-1)?.id)
 
   return (
@@ -30,15 +32,22 @@ export function MessageList({ messages, isReplying, onRetry }: MessageListProps)
             className={`message message-${message.role}`}
             aria-label={message.role === 'user' ? 'You' : 'Guac'}
           >
-            <div className="message-text" data-streaming={message.status === 'streaming' || undefined}>
-              {message.text}
-            </div>
+            {message.text !== '' && (
+              <div className="message-text" data-streaming={message.status === 'streaming' || undefined}>
+                {message.text}
+              </div>
+            )}
+            {message.status === 'streaming' && message.text === '' && (
+              <p className="message-note" data-streaming>
+                Waiting for {message.model}…
+              </p>
+            )}
             {message.status === 'stopped' && <p className="message-note">Stopped</p>}
             {message.status === 'failed' && (
               <p className="message-note message-error">
-                Something went wrong.
+                {PROBLEMS[message.problem ?? 'failed']}
                 {index === messages.length - 1 && (
-                  <button type="button" className="button" onClick={onRetry}>
+                  <button type="button" className="button" disabled={!canRetry} onClick={onRetry}>
                     Retry
                   </button>
                 )}
