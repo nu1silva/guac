@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import { app, BrowserWindow, nativeTheme, session } from 'electron'
 import icon from '../../resources/icon.png?asset'
+import { connectChat } from './chat'
 
 // Matches --surface in styles.css, so the window doesn't flash while the page paints or resizes.
 const backgroundColor = () => (nativeTheme.shouldUseDarkColors ? '#1c1d1b' : '#ffffff')
@@ -23,6 +24,7 @@ function createWindow(): void {
   })
 
   window.once('ready-to-show', () => window.show())
+  connectChat(window.webContents)
 
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   window.webContents.on('will-navigate', (event) => {
