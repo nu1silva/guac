@@ -24,7 +24,7 @@ interface ChatRequest {
 
 /** A small server that behaves like Ollama, so that the tests need no model. */
 export class FakeOllama {
-  models: FakeModel[] = [{ name: 'gemma4:e2b-it-qat', capabilities: ['completion'] }]
+  models: FakeModel[] = [{ name: 'test-model', capabilities: ['completion'] }]
   /** While true, replies wait before their first word, as they do when a model is loading. */
   loading = false
   readonly requests: ChatRequest[] = []

@@ -172,7 +172,10 @@ test('message text can be selected', async ({ page }) => {
   expect(await page.evaluate(() => getSelection()!.toString())).toBe('Selectable')
 })
 
-test('the chat fits at the minimum window size with the widest sidebar', async ({ app, page }) => {
+test('the chat fits at the minimum window size with the widest sidebar', async ({ ollama, app, page }) => {
+  ollama.models = [{ name: `long-name-${'x'.repeat(60)}` }]
+  await page.reload()
+  await expect(page.getByRole('combobox', { name: 'Model' })).toHaveValue(/^long-name/)
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.setSize(300, 200))
   await expect.poll(() => page.evaluate(() => innerWidth)).toBe(720)
   await dragHandleTo(page, 700)
@@ -182,7 +185,8 @@ test('the chat fits at the minimum window size with the widest sidebar', async (
   await expectReplyToFinish(page)
   await input(page).fill('unbroken'.repeat(200))
   expect(await log(page).evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0)
-  for (const control of [input(page), button(page, 'Send'), button(page, 'New chat')]) {
+  const menu = page.getByRole('combobox', { name: 'Model' })
+  for (const control of [input(page), button(page, 'Send'), button(page, 'New chat'), menu]) {
     await expect(control).toBeInViewport({ ratio: 1 })
   }
 })
