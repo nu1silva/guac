@@ -8,7 +8,7 @@ Real replies from a model running on your own computer, through [Ollama](https:/
 
 ## Defaults
 - **Choosing a model**: a menu at the left of the chat's top strip lists the installed models, and Guac remembers the choice. If only one is installed, it is used. If there are several and none is chosen yet, the menu says "Choose a model" and Send is disabled, because a guess could pick one that is tiny or too big for the computer.
-- **Suggested model**: `gemma4:e2b-it-qat`, a 4.3 GB download that runs on a 16 GB Mac next to a browser and an editor. Larger models can be picked in the menu.
+- **Suggested model**: `gemma4:e2b-it-qat`, a 4.3 GB download that runs on a 16 GB Mac next to a browser and an editor, unless memory is already nearly full. Larger models can be picked in the menu.
 - **Only local models**: Ollama can also list models that run in its cloud. Guac hides them, so chats stay on the computer. It also hides models that cannot chat.
 - **Waiting**: "Waiting for gemma4:e2b-it-qat…" shows until the first word, because loading a model takes a while.
 - **Thinking off**: models that think first leave a long silence. A simple question took 7 seconds to start answering with thinking on and 0.1 without. Any thinking text that still arrives is ignored.
@@ -42,7 +42,7 @@ Those checks used `gemma3:270m`. Step 1 repeated the first two with the suggeste
 ## Steps
 1. **Try real models** (done, on a 16 GB M4 Mac with two browsers and VS Code open):
    - `gemma4:12b` does not fit. macOS reached critical memory pressure while it was still loading, so it was stopped before it replied.
-   - `gemma4:e2b-it-qat` fits with a context of 8,192, using about 2.5 GB with the context full. macOS showed at most a memory warning.
+   - `gemma4:e2b-it-qat` fits with a context of 8,192, using about 2.5 GB with the context full. macOS showed at most a memory warning. A later try, with less memory free, reached critical pressure while loading and was stopped.
    - It loads in about 4 seconds, then writes about 57 tokens a second. A full context adds about 5 seconds before the first word.
    - Stopping works: Ollama canceled the reply at once and answered the next message in 0.1 seconds.
    - In a conversation longer than the context, it forgot a code given at the start and said it had no access to it. There was no error.
@@ -65,11 +65,11 @@ The content security policy and page permissions do not change.
   - text split in the middle of a line or an accented character
   - `window.guac` exposing only the three functions
 - The chat with its menu still fits in 319 px, the narrowest it gets.
-- With real Ollama and `gemma4:e2b-it-qat`, I have sent a message, asked a follow-up that depends on it, stopped a reply, retried after quitting Ollama, and checked light and dark in screenshots.
+- With real Ollama, I have sent a message, asked a follow-up, stopped a reply, retried after quitting Ollama, and checked light and dark in screenshots. This was done in the app with `gemma3:270m`, because memory was short. `gemma4:e2b-it-qat` has been tried through the Ollama client but not yet in the app.
 
 ## Known limits
 - In a long conversation the model forgets the beginning, and nothing on screen says so.
-- Replies may contain Markdown symbols, since small models often ignore the plain text instruction.
+- Replies may contain Markdown symbols, since small models often ignore the plain text instruction. `gemma3:270m` did.
 - Closing the window still clears the conversation.
 - `gemma4:12b` runs on a different engine inside Ollama (MLX). Stopping and long conversations have not been tried on it.
 
