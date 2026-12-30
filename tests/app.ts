@@ -1,13 +1,20 @@
 import { join } from 'node:path'
 import { _electron, expect, test as base } from '@playwright/test'
 import type { ElectronApplication, Page } from '@playwright/test'
+import { FakeOllama } from './fake-ollama'
 
 const ROOT = join(import.meta.dirname, '..')
 
-// Each test gets its own copy of the built app with a throwaway profile.
-export const test = base.extend<{ app: ElectronApplication; page: Page }>({
-  app: async ({}, use, testInfo) => {
-    const env = { ...process.env } as Record<string, string>
+// Each test gets its own copy of the built app with a throwaway profile, and its own stand-in for Ollama.
+export const test = base.extend<{ ollama: FakeOllama; app: ElectronApplication; page: Page }>({
+  ollama: async ({}, use) => {
+    const ollama = new FakeOllama()
+    await ollama.start()
+    await use(ollama)
+    await ollama.stop()
+  },
+  app: async ({ ollama }, use, testInfo) => {
+    const env = { ...process.env, GUAC_OLLAMA_URL: ollama.url } as Record<string, string>
     delete env['ELECTRON_RENDERER_URL']
     const app = await _electron.launch({
       args: [ROOT, `--user-data-dir=${testInfo.outputPath('profile')}`],

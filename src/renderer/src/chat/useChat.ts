@@ -1,12 +1,16 @@
 import { useRef, useState } from 'react'
-import { streamReply } from './reply'
+import type { ChatMessage, ProblemCode } from '../../../shared/chat'
+import { ReplyError, streamReply } from './reply'
 
-export interface Message {
+// Until there is a menu to choose one.
+const MODEL = 'gemma4:e2b-it-qat'
+
+export interface Message extends ChatMessage {
   id: number
-  role: 'user' | 'assistant'
-  text: string
   /** Only replies are ever anything but done. */
   status: 'streaming' | 'done' | 'stopped' | 'failed'
+  /** Why the reply failed. */
+  problem?: ProblemCode
 }
 
 export type ChatState = ReturnType<typeof useChat>
@@ -31,7 +35,7 @@ export function useChat() {
 
     setMessages([...history, { id, role: 'assistant', text: '', status: 'streaming' }])
     try {
-      for await (const piece of streamReply(history, signal)) {
+      for await (const piece of streamReply(MODEL, history, signal)) {
         // Whoever aborted has already updated the messages, so late text is dropped.
         if (signal.aborted) return
         updateReply((reply) => ({ text: reply.text + piece }))
@@ -39,8 +43,8 @@ export function useChat() {
       if (!signal.aborted) updateReply(() => ({ status: 'done' }))
     } catch (error) {
       if (signal.aborted) return
-      console.error('Reply failed:', error)
-      updateReply(() => ({ status: 'failed' }))
+      if (!(error instanceof ReplyError)) console.error(error)
+      updateReply(() => ({ status: 'failed', problem: error instanceof ReplyError ? error.problem : 'failed' }))
     }
   }
 
