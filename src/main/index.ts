@@ -17,6 +17,7 @@ function createWindow(): void {
     titleBarStyle: 'hiddenInset',
     backgroundColor: backgroundColor(),
     webPreferences: {
+      preload: join(import.meta.dirname, '../preload/index.cjs'),
       contextIsolation: true,
       sandbox: true,
       nodeIntegration: false
