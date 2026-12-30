@@ -197,13 +197,40 @@ body {
 
 .chat-bar {
   display: flex;
+  gap: var(--space-2);
   align-items: center;
-  justify-content: flex-end;
   padding: 0 var(--space-3);
 }
 
-.chat-bar .button {
+.chat-bar .button,
+.model-menu {
   -webkit-app-region: no-drag;
+}
+
+.chat-new {
+  margin-left: auto;
+}
+
+/* Shrinks to make room for New chat, however long the model's name is. */
+.model-menu {
+  field-sizing: content;
+  min-width: 0;
+  padding: 5px var(--space-1);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.model-menu:hover {
+  background: var(--hover);
+}
+
+.model-menu:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .chat-empty {
@@ -254,7 +281,7 @@ body {
 }
 
 /* Shows that more is coming, including before the first word. */
-.message-text[data-streaming]::after {
+.message [data-streaming]::after {
   display: inline-block;
   width: 8px;
   height: 8px;
@@ -271,7 +298,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .message-text[data-streaming]::after {
+  .message [data-streaming]::after {
     animation: none;
   }
 }
@@ -286,8 +313,37 @@ body {
   font-size: 13px;
 }
 
+.message-note:first-child {
+  margin-top: 0;
+}
+
 .message-error {
   color: var(--error);
+}
+
+.chat-notice {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  width: calc(100% - 2 * var(--space-3));
+  max-width: calc(var(--column) - 2 * var(--space-3));
+  margin: 0 auto var(--space-3);
+}
+
+.chat-notice p {
+  flex: 1 1 200px;
+  margin: 0;
+}
+
+.chat-notice:empty {
+  display: none;
+}
+
+.chat-notice code {
+  font-size: 12px;
+  user-select: text;
 }
 
 .composer {
